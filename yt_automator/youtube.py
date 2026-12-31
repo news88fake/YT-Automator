@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 
 UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 MANAGE_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"  # statistics, playlists, approval
-SCOPES = [UPLOAD_SCOPE, MANAGE_SCOPE]
+SCOPES = [UPLOAD_SCOPE]
 
 _CHUNK = 8 * 1024 * 1024
 _MAX_RETRIES = 6
