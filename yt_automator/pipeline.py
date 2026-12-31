@@ -198,8 +198,6 @@ class Pipeline:
         steps = []
         if thumbnail:
             steps.append(("Custom thumbnail", lambda: self.youtube.set_thumbnail(result.video_id, thumbnail)))
-        if playlist := self.settings.playlist_for(result.video_format):
-            steps.append(("Playlist", lambda: self.youtube.add_to_playlist(result.video_id, playlist)))
         for name, step in steps:
             try:
                 step()
