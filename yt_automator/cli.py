@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-import re
 import sys
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
@@ -59,8 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
     cmd.add_argument("format", choices=list(FORMATS))
     cmd.add_argument("content")
 
-    cmd = commands.add_parser("approve", help="make a private video public")
-    cmd.add_argument("video_id")
+    
 
     cmd = commands.add_parser("state", help="export or import the database as JSON lines")
     cmd.add_argument("action", choices=("export", "import"))
@@ -122,14 +120,7 @@ def cmd_add(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_approve(settings: Settings, args: argparse.Namespace) -> int:
-    if not re.fullmatch(r"[\w-]{11}", args.video_id):
-        raise PipelineError(f"'{args.video_id}' is not a YouTube video id")
-    youtube.write_secret_files(settings)
-    youtube.YouTube(settings).publish(args.video_id)
-    Database(settings.db_file).set_video_status(args.video_id, "published")
-    print(f"Published: https://youtu.be/{args.video_id}")
-    return 0
+
 
 
 def cmd_state(settings: Settings, args: argparse.Namespace) -> int:
@@ -191,7 +182,7 @@ def cmd_doctor(settings: Settings, _: argparse.Namespace) -> int:
     return int(failed)
 
 
-_COMMANDS = {"run": cmd_run, "add": cmd_add, "approve": cmd_approve, "state": cmd_state, "auth": cmd_auth,
+_COMMANDS = {"run": cmd_run, "add": cmd_add, "state": cmd_state, "auth": cmd_auth,
              "doctor": cmd_doctor, "report": cmd_report}
 
 
