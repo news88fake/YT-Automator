@@ -85,6 +85,7 @@ class VisualFetcher:
     def __init__(self, settings: Settings, db: Database, ai: AIClient, session: requests.Session | None = None):
         self.db, self.ai = db, ai
         self.api_headers = {"Authorization": settings.pexels_api_key}
+        self.pexels_api_key = settings.pexels_api_key
         self.pixabay_key = settings.pixabay_api_key
         self.session = session or make_session(settings.wikimedia_contact)
 
@@ -167,6 +168,9 @@ class VisualFetcher:
         return None
 
     def _search(self, kind: str, query: str, spec: FormatSpec, used: set[str]) -> dict[str, Any] | None:
+        if not self.pexels_api_key:
+        return None
+        
         url = f"https://api.pexels.com/{'videos' if kind == 'video' else 'v1'}/search"
         params = {"query": query, "orientation": spec.orientation, "per_page": 20}
         try:
