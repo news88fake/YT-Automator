@@ -4,7 +4,7 @@ on:
   schedule:
     # 12:17 UTC = 6:17 PM in Dhaka. GitHub delays scheduled runs, most of all at full hours.
     # For an exact publishing time set the PUBLISH_TIME variable.
-    - cron: '0 2 * * *'
+    - cron: '0 4 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
